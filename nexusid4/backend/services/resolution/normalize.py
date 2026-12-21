@@ -135,7 +135,7 @@ def normalize_business_name(raw: str) -> NormalizedName:
     # Strip suffix
     suffix_stripped = lowered
     for suffix in SUFFIXES_TO_STRIP:
-        if suffix_stripped.endswith(suffix):
+        if suffix_stripped.endswith(suffix) and (len(suffix_stripped) == len(suffix) or not suffix_stripped[-len(suffix) - 1].isalnum()):
             suffix_stripped = suffix_stripped[: -len(suffix)].strip().rstrip(",").rstrip(".")
             break
 
